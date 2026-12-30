@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1689e8"><title>JITGRAM</title>
+<style>
+:root{--blue:#1689e8;--deep:#0876d1;--bg:#edf4fa;--card:#fff;--ink:#172b3a;--muted:#7d8b98;--line:#e7edf2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100dvh;background:#f7fafd;display:flex;flex-direction:column;box-shadow:0 0 30px #1232}
+.top{background:linear-gradient(120deg,#0876d1,#2399f2);color:white;padding:17px 18px 13px;position:sticky;top:0;z-index:3}.toprow{display:flex;align-items:center;gap:12px}.logo{font-size:23px;font-weight:900;letter-spacing:.5px}.spacer{flex:1}.round{width:39px;height:39px;border-radius:50%;background:#ffffff24;color:white;font-size:19px}.search{margin-top:13px;width:100%;border:0;border-radius:13px;padding:12px 14px;background:#ffffffed;outline:none;color:#20384b}
+.tabs{display:flex;background:white;border-bottom:1px solid var(--line);position:sticky;top:110px;z-index:2}.tab{flex:1;padding:13px 4px;background:white;color:#7a8b99;border-bottom:3px solid transparent}.tab.active{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.content{flex:1;padding:8px 0 80px}.chat{display:flex;align-items:center;gap:12px;padding:13px 16px;background:white;border-bottom:1px solid #f0f3f6;cursor:pointer}.avatar{width:51px;height:51px;border-radius:50%;background:#d9edff;color:#0876d1;display:grid;place-items:center;font-size:22px;font-weight:bold;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.chatmain{min-width:0;flex:1}.chatname{font-weight:bold;margin-bottom:6px}.last{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:10px;color:#93a1ac}.empty{text-align:center;color:#8a99a6;padding:55px 20px;line-height:2}.fab{position:fixed;bottom:22px;left:max(22px,calc((100vw - 760px)/2 + 22px));width:58px;height:58px;border-radius:50%;background:var(--blue);color:white;font-size:27px;box-shadow:0 5px 16px #1689e866}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);height:64px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:4}.nav{flex:1;background:white;color:#8b9aa6;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.nav b{font-size:20px}.nav.active{color:var(--blue)}
+.view{display:none;flex:1;min-height:0}.view.show{display:flex;flex-direction:column}.chathead{background:var(--blue);color:white;display:flex;align-items:center;padding:8px 10px;gap:10px}.back{background:transparent;color:white;font-size:25px}.chathead .avatar{width:40px;height:40px;background:#ffffff33;color:white}.messages{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:#eaf2f8}.bubble{max-width:82%;padding:10px 12px;border-radius:15px;background:white;align-self:flex-start;box-shadow:0 1px 2px #0001;line-height:1.6;word-break:break-word}.bubble.mine{align-self:flex-end;background:#d7edff}.meta{font-size:10px;color:#7f929f;text-align:left;margin-top:3px}.composer{display:flex;gap:7px;padding:9px;background:white;align-items:center}.composer input{flex:1;min-width:0;border:0;background:#f1f5f8;border-radius:22px;padding:12px;outline:none}.send{width:44px;height:44px;border-radius:50%;background:var(--blue);color:white;font-size:18px}.screen{padding:18px;gap:13px}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;outline-color:var(--blue)}.primary{background:var(--blue);color:white;padding:13px 18px;border-radius:12px;font-weight:bold}.secondary{background:#e5f2fd;color:#0876d1;padding:12px;border-radius:12px}.row{display:flex;gap:9px;align-items:center}.profile{display:flex;align-items:center;gap:14px;background:white;padding:18px;border-radius:16px}.bigavatar{width:72px;height:72px;font-size:30px}.hint{font-size:12px;color:#81909b;line-height:1.8}.overlay{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.dialog{width:min(420px,100%);background:white;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}.dialog h3{margin:0}.x{align-self:flex-end;background:transparent;color:#899;font-size:22px}
+.composer{padding:9px 8px;gap:6px;border-top:1px solid var(--line)}.composer .secondary{min-width:38px;height:40px;padding:5px;border-radius:50%;font-size:17px}.composer .send{flex-shrink:0}.bubble img{max-width:100%;max-height:230px;border-radius:10px;display:block}.bubble audio{max-width:100%}.authnote{font-size:12px;color:#778895;line-height:1.8}.dialog .field{direction:ltr;text-align:left}</style></head>
+<body><main class="app">
+<section id="homeView" class="view show">
+<header class="top"><div class="toprow"><div class="logo">JITGRAM</div><div class="spacer"></div><button class="round" onclick="openCreate()" title="گفت‌وگوی جدید">✎</button><button class="round" onclick="showPage('profile')" title="پروفایل">●</button></div><input id="search" class="search" placeholder="جست‌وجو در گفت‌وگوها..." oninput="renderChats()"></header>
+<div class="tabs"><button class="tab active" data-filter="all" onclick="setFilter('all',this)">همه</button><button class="tab" data-filter="private" onclick="setFilter('private',this)">خصوصی</button><button class="tab" data-filter="group" onclick="setFilter('group',this)">گروه‌ها</button><button class="tab" data-filter="channel" onclick="setFilter('channel',this)">کانال‌ها</button></div>
+<div id="chatList" class="content"></div><button class="fab" onclick="openCreate()">＋</button>
+</section>
+<section id="chatView" class="view"><header class="chathead"><button class="back" onclick="showPage('home')">‹</button><div class="avatar" id="chatAvatar">ج</div><div><b id="chatTitle">گفت‌وگو</b><div style="font-size:11px;opacity:.8" id="chatSub">JITGRAM</div></div><div class="spacer"></div><button class="round" onclick="alert('برای اتصال واقعی به سرور، Firebase باید پیکربندی شود.')">⋮</button></header><div class="messages" id="messages"></div><div class="composer"><button class="secondary" title="ارسال عکس" onclick="document.getElementById('photoAttach').click()">▧</button><button class="secondary" title="ارسال فایل" onclick="document.getElementById('attach').click()">＋</button><input id="messageInput" placeholder="پیام بنویسید..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="secondary" id="voiceBtn" title="ضبط پیام صوتی" onclick="toggleVoice()">🎙</button><button class="send" onclick="sendMessage()">➤</button><input id="attach" type="file" hidden onchange="attachFile(this)"><input id="photoAttach" type="file" accept="image/*" hidden onchange="attachFile(this)"></div></section>
+<section id="profileView" class="view"><header class="top"><div class="toprow"><button class="round" onclick="showPage('home')">‹</button><b>پروفایل من</b></div></header><div class="screen"><div class="profile"><div class="avatar bigavatar" id="profileAvatar">ج</div><div><b id="profileName">کاربر JITGRAM</b><div class="hint" id="profilePhone">شماره موبایل ثبت نشده</div></div></div><input class="field" id="nameInput" placeholder="نام نمایشی"><input class="field" id="phoneInput" placeholder="شماره موبایل"><div class="row"><label class="secondary" for="photoInput">انتخاب عکس پروفایل</label><input id="photoInput" type="file" accept="image/*" hidden onchange="setPhoto(this)"></div><button class="primary" onclick="saveProfile()">ذخیره پروفایل</button><p class="hint">این نسخه HTML اطلاعات را فقط روی همین دستگاه ذخیره می‌کند. برای حساب واقعی و همگام‌سازی بین گوشی‌ها، اتصال Firebase لازم است.</p></div></section>
+<section id="usersView" class="view"><header class="top"><div class="toprow"><b>کاربران</b></div><input class="search" id="userSearch" placeholder="جست‌وجوی نام یا شماره" oninput="renderUsers()"></header><div id="userResults" class="content"></div></section>
+<nav class="bottom"><button class="nav active" id="navhome" onclick="showPage('home')"><b>▣</b>گفت‌وگوها</button><button class="nav" id="navusers" onclick="showPage('users')"><b>⌕</b>کاربران</button><button class="nav" id="navprofile" onclick="showPage('profile')"><b>◉</b>پروفایل</button></nav>
+</main>
+<div class="overlay" id="createOverlay"><div class="dialog"><button class="x" onclick="closeCreate()">×</button><h3>گفت‌وگوی جدید</h3><input class="field" id="newTitle" placeholder="نام مخاطب، گروه یا کانال"><input class="field" id="newPhone" placeholder="شماره موبایل (اختیاری)"><select class="field" id="newType"><option value="private">گفت‌وگوی خصوصی</option><option value="group">گروه</option><option value="channel">کانال</option></select><button class="primary" onclick="createChat()">ایجاد</button></div></div>
+<div class="overlay" id="authOverlay" style="display:flex"><div class="dialog"><h3>ورود به JITGRAM</h3><p class="authnote">برای ارسال و دریافت پیام واقعی، با شماره موبایل خود وارد شوید. کد تأیید از طریق Firebase ارسال می‌شود.</p><input class="field" id="authPhone" type="tel" placeholder="+989123456789"><div id="recaptcha-container"></div><button class="primary" onclick="requestOtp()">ارسال کد پیامکی</button><input class="field" id="authOtp" inputmode="numeric" placeholder="کد تأیید پیامک"><button class="primary" onclick="verifyOtp()">تأیید و ورود</button><p class="authnote" id="authStatus">ابتدا تنظیمات Firebase را در فایل وارد کنید.</p><button class="secondary" onclick="closeAuth()">بستن</button></div></div>
+<script>
+const KEY='jitgram_html_v2';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{profile:{name:'کاربر JITGRAM',phone:'',photo:''},chats:[]};
+let current=null,filter='all';
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function avatarHtml(c){return c.photo?`<img src="${c.photo}">`:esc((c.title||'ج').slice(0,1))}
+function renderChats(){let q=(document.getElementById('search').value||'').toLowerCase();let list=state.chats.filter(c=>(filter==='all'||c.type===filter)&&c.title.toLowerCase().includes(q)).sort((a,b)=>b.updated-a.updated);let el=document.getElementById('chatList');el.innerHTML=list.length?list.map(c=>`<div class="chat" onclick="openChat('${c.id}')"><div class="avatar">${avatarHtml(c)}</div><div class="chatmain"><div class="chatname">${esc(c.title)}</div><div class="last">${esc(c.messages?.at(-1)?.text||'گفت‌وگوی آنلاین')}</div></div></div>`).join(''):'<div class="empty">✉️<br>هنوز گفت‌وگویی ندارید.<br>برای شروع روی دکمه + بزنید.</div>'}
+function setFilter(f,b){filter=f;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderChats()}
+function showPage(p){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));document.getElementById(p+'View').classList.add('show');document.querySelectorAll('.nav').forEach(v=>v.classList.remove('active'));let n=document.getElementById('nav'+p);if(n)n.classList.add('active');if(p==='profile')renderProfile();if(p==='users')renderUsers()}
+function openCreate(){document.getElementById('createOverlay').style.display='flex'}function closeCreate(){document.getElementById('createOverlay').style.display='none'}
+function createChat(){let title=document.getElementById('newTitle').value.trim(),phone=document.getElementById('newPhone').value.trim();if(!title&&!phone)return alert('نام یا شماره را وارد کنید');window.cloudCreateChat?.(title,phone,document.getElementById('newType').value)}
+function openChat(id){window.cloudOpenChat?.(id)}
+function renderMessages(){document.getElementById('messages').innerHTML=''}
+function sendMessage(){window.cloudSendMessage?.()}
+function attachFile(input){window.cloudAttachFile?.(input)}
+function renderProfile(){let p=state.profile;document.getElementById('profileName').textContent=p.name;document.getElementById('profilePhone').textContent=p.phone||'شماره موبایل ثبت نشده';document.getElementById('nameInput').value=p.name;document.getElementById('phoneInput').value=p.phone}
+function saveProfile(){window.cloudSaveProfile?.()}
+function setPhoto(i){window.cloudSetPhoto?.(i)}
+function renderUsers(){document.getElementById('userResults').innerHTML='<div class="empty">کاربران ثبت‌نام‌شده در این بخش نمایش داده می‌شوند.</div>'}
+function closeAuth(){if(window.jitUser)document.getElementById('authOverlay').style.display='none';else alert('برای استفاده از پیام‌رسان واقعی باید وارد شوید.')}
+function requestOtp(){window.jitRequestOtp?.()}
+function verifyOtp(){window.jitVerifyOtp?.()}
+function toggleVoice(){window.jitToggleVoice?.()}
+renderChats();
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,setDoc,getDoc,collection,query,where,onSnapshot,addDoc,orderBy,serverTimestamp,updateDoc,getDocs,limit} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getStorage,ref,uploadBytes,getDownloadURL} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_MESSAGING_SENDER_ID",appId:"YOUR_APP_ID"};
+let auth,db,storage,user,confirmation,recaptcha,activeChat=null,stopMessages=null,mediaRecorder,recorded=[];
+const configured=!Object.values(firebaseConfig).some(v=>String(v).includes('YOUR_'));
+const status=t=>{document.getElementById('authStatus').textContent=t};
+if(configured){try{
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);
+ onAuthStateChanged(auth,async u=>{user=u;window.jitUser=u;if(!u){document.getElementById('authOverlay').style.display='flex';return}
+ document.getElementById('authOverlay').style.display='none';const phone=u.phoneNumber||'',ur=doc(db,'users',u.uid);let snap=await getDoc(ur);
+ if(!snap.exists())await setDoc(ur,{uid:u.uid,phone,name:'کاربر '+phone.slice(-4),createdAt:serverTimestamp()});
+ snap=await getDoc(ur);const d=snap.data();document.getElementById('profileName').textContent=d.name;document.getElementById('profilePhone').textContent=phone;document.getElementById('nameInput').value=d.name;document.getElementById('phoneInput').value=phone;listenChats();
+ });
+ }catch(e){status('خطای راه‌اندازی Firebase: '+e.message)}}else status('تنظیمات Firebase وارد نشده است. ابتدا firebaseConfig را تکمیل کن.');
+window.jitRequestOtp=async()=>{if(!configured)return status('ابتدا firebaseConfig را با اطلاعات پروژه خودت تکمیل کن.');try{
+ if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
+ confirmation=await signInWithPhoneNumber(auth,document.getElementById('authPhone').value.trim(),recaptcha);status('کد پیامکی ارسال شد.');
+ }catch(e){status('ارسال پیامک ناموفق: '+e.message);recaptcha=null}};
+window.jitVerifyOtp=async()=>{try{if(!confirmation)return status('ابتدا درخواست کد پیامکی بده.');await confirmation.confirm(document.getElementById('authOtp').value.trim());status('ورود موفق بود.')}catch(e){status('کد تأیید نامعتبر است یا منقضی شده.')}};
+function listenChats(){onSnapshot(query(collection(db,'chats'),where('members','array-contains',user.uid)),snap=>{
+ state.chats=snap.docs.map(d=>({id:d.id,title:d.data().titleByUid?.[user.uid]||'گفت‌وگو',type:d.data().type||'private',messages:[],updated:d.data().updatedAt?.toMillis?.()||0}));
+ renderChats();renderUsers();});}
+window.renderUsers=async()=>{const el=document.getElementById('userResults');if(!user){el.innerHTML='<div class="empty">ابتدا وارد حساب شو.</div>';return}
+ const qtext=(document.getElementById('userSearch')?.value||'').trim().toLowerCase();
+ try{const snap=await getDocs(query(collection(db,'users'),limit(80)));const matches=snap.docs.map(d=>d.data()).filter(x=>x.uid!==user.uid&&(!qtext||String(x.name||'').toLowerCase().includes(qtext)||String(x.phone||'').includes(qtext)));
+ el.innerHTML=matches.length?matches.map(x=>`<div class="chat" onclick="openChatFromUser('${x.uid}')"><div class="avatar">${String(x.name||'ج').slice(0,1)}</div><div class="chatmain"><b>${String(x.name||'کاربر JITGRAM').replace(/[&<>"]/g,'')}</b><div class="last">${String(x.phone||'').replace(/[&<>"]/g,'')}</div></div></div>`).join(''):'<div class="empty">کاربری پیدا نشد.</div>';
+ }catch(e){el.innerHTML='<div class="empty">دریافت فهرست کاربران ممکن نشد: '+e.message+'</div>'}};
+window.openChatFromUser=async uid=>{const x=await getDoc(doc(db,'users',uid));if(!x.exists())return;const v=x.data();await window.cloudCreateChat(v.name,v.phone,'private')};
+window.cloudCreateChat=async(title,phone,type)=>{try{
+ if(type!=='private')return alert('در حال حاضر گفت‌وگوی خصوصی آنلاین فعال است.');
+ const normalized=phone.replace(/[\s()-]/g,'');if(!normalized)return alert('شماره موبایل مخاطب را وارد کن.');
+ const qs=await getDocs(query(collection(db,'users'),where('phone','==',normalized),limit(1)));
+ if(qs.empty)return alert('این شماره هنوز در JITGRAM ثبت‌نام نکرده است.');
+ const other=qs.docs[0].data();if(other.uid===user.uid)return alert('نمی‌توانی با حساب خودت گفت‌وگو بسازی.');
+ const members=[user.uid,other.uid].sort(),id=members.join('_'),r=doc(db,'chats',id),existing=await getDoc(r);
+ if(!existing.exists())await setDoc(r,{members,titleByUid:{[user.uid]:state.profile.name,[other.uid]:other.name},createdAt:serverTimestamp(),updatedAt:serverTimestamp(),type:'private'});
+ document.getElementById('createOverlay').style.display='none';window.cloudOpenChat(id);
+ }catch(e){alert('ساخت گفت‌وگو ناموفق بود: '+e.message)}};
+window.cloudOpenChat=async id=>{activeChat=id;const d=await getDoc(doc(db,'chats',id));if(!d.exists())return;
+ const other=d.data().members.find(x=>x!==user.uid),os=await getDoc(doc(db,'users',other)),name=os.exists()?os.data().name:'کاربر JITGRAM';
+ document.getElementById('chatTitle').textContent=name;document.getElementById('chatAvatar').textContent=name.slice(0,1);document.getElementById('chatSub').textContent='گفت‌وگوی خصوصی · آنلاین';showPage('chat');
+ if(stopMessages)stopMessages();
+ stopMessages=onSnapshot(query(collection(db,'chats',id,'messages'),orderBy('createdAt','asc')),snap=>{
+ const el=document.getElementById('messages');el.innerHTML=snap.docs.map(x=>{const m=x.data(),mine=m.senderId===user.uid;let body=m.text?esc(m.text):'';
+ if(m.url){if(m.kind==='image')body+=`<a href="${esc(m.url)}" target="_blank"><img src="${esc(m.url)}" alt="تصویر"></a>`;else if(m.kind==='audio')body+=`<audio controls src="${esc(m.url)}"></audio>`;else body+=`<a href="${esc(m.url)}" target="_blank">📎 ${esc(m.fileName||'دریافت فایل')}</a>`}
+ return `<div class="bubble ${mine?'mine':''}">${body}<div class="meta">${mine?'✓✓ ':''}${m.createdAt?.toDate?m.createdAt.toDate().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):''}</div></div>`}).join('');el.scrollTop=el.scrollHeight;});};
+window.cloudSendMessage=async()=>{const i=document.getElementById('messageInput'),text=i.value.trim();if(!text||!activeChat)return;try{
+ await addDoc(collection(db,'chats',activeChat,'messages'),{senderId:user.uid,text,kind:'text',createdAt:serverTimestamp()});await updateDoc(doc(db,'chats',activeChat),{updatedAt:serverTimestamp()});i.value='';
+ }catch(e){alert('ارسال پیام ناموفق بود: '+e.message)}};
+async function uploadAndSend(file,kind){if(!activeChat)return alert('ابتدا یک گفت‌وگو را باز کن.');if(file.size>25*1024*1024)return alert('حداکثر اندازه فایل ۲۵ مگابایت است.');
+ const r=ref(storage,`chatUploads/${activeChat}/${user.uid}/${Date.now()}_${file.name||kind}`),snap=await uploadBytes(r,file),url=await getDownloadURL(snap.ref);
+ await addDoc(collection(db,'chats',activeChat,'messages'),{senderId:user.uid,text:'',kind,url,fileName:file.name||'پیام صوتی',createdAt:serverTimestamp()});await updateDoc(doc(db,'chats',activeChat),{updatedAt:serverTimestamp()});}
+window.cloudAttachFile=async input=>{const f=input.files?.[0];if(!f)return;try{await uploadAndSend(f,f.type.startsWith('image/')?'image':'file')}catch(e){alert('بارگذاری فایل ناموفق بود: '+e.message)}input.value=''};
+window.cloudSaveProfile=async()=>{const name=document.getElementById('nameInput').value.trim()||'کاربر JITGRAM';try{await updateDoc(doc(db,'users',user.uid),{name});document.getElementById('profileName').textContent=name;alert('پروفایل ذخیره شد.')}catch(e){alert(e.message)}};
+window.cloudSetPhoto=async input=>{const f=input.files?.[0];if(!f)return;try{const r=ref(storage,`profilePhotos/${user.uid}`),snap=await uploadBytes(r,f),url=await getDownloadURL(snap.ref);await updateDoc(doc(db,'users',user.uid),{photo:url});document.getElementById('profileAvatar').innerHTML=`<img src="${url}">`}catch(e){alert('ذخیره عکس ناموفق بود: '+e.message)}};
+window.jitToggleVoice=async()=>{if(!activeChat)return alert('ابتدا گفت‌وگو را باز کن.');if(!navigator.mediaDevices?.getUserMedia)return alert('ضبط صدا پشتیبانی نمی‌شود.');
+ if(mediaRecorder?.state==='recording'){mediaRecorder.stop();document.getElementById('voiceBtn').textContent='🎙';return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recorded=[];mediaRecorder=new MediaRecorder(stream);
+ mediaRecorder.ondataavailable=e=>{if(e.data.size)recorded.push(e.data)};
+ mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(recorded,{type:mediaRecorder.mimeType||'audio/webm'});try{await uploadAndSend(new File([blob],`voice-${Date.now()}.webm`,{type:blob.type}),'audio')}catch(e){alert('ارسال پیام صوتی ناموفق بود: '+e.message)}};
+ mediaRecorder.start();document.getElementById('voiceBtn').textContent='⏹';
+ }catch(e){alert('دسترسی میکروفون داده نشد: '+e.message)}};
+</script></body></html>
